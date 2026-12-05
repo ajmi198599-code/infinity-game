@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{R,direction,height,point,surface,seedSystem,nextStage,rebase}from '../src/world.js';
+test('cube faces share identical edge geometry',()=>{for(let i=0;i<=16;i++){const v=-1+i/8,a=direction(0,-1,v),b=direction(4,1,v);assert.ok(a.every((x,j)=>Math.abs(x-b[j])<1e-12));assert.ok(Math.abs(height(...a)-height(...b))<1e-9)}});
+test('surface sampling gives requested clearance',()=>{for(const a of [[1,1,1],[0,0,1],[-.8,.4,.6]]){const p=point(...a,23.5);assert.ok(Math.abs(surface(...p)-23.5)<1e-8)}});
+test('planet radius is twelve km with finite deterministic terrain',()=>{assert.equal(R,12000);const a=height(.3,.4,.866);assert.equal(a,height(.3,.4,.866));assert.ok(Number.isFinite(a))});
+test('seeded system generation is repeatable and location-dependent',()=>{assert.deepEqual(seedSystem(1,2,3),seedSystem(1,2,3));assert.notDeepEqual(seedSystem(1,2,3),seedSystem(1,2,4))});
+test('mission cannot skip stages and completes six sequential actions',()=>{let s=0;assert.equal(nextStage(s,'recover'),0);for(const a of ['scan','land','exit','recover','board','transmit'])s=nextStage(s,a);assert.equal(s,6);assert.equal(nextStage(s,'scan'),6)});
+test('render origin shift preserves relative positions',()=>{const a=[1000000,2000000,3000000],b=[1000002,2000001,3000003],origin=[1000000,2000000,3000000];assert.deepEqual(rebase(b,origin).map((v,i)=>v-rebase(a,origin)[i]),[2,1,3])});
