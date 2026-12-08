@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {generateShip} from '../scripts/generate-ship.mjs';
+const asset=readFileSync(new URL('../public/assets/ships/pathfinder.glb',import.meta.url));
+const manifest=JSON.parse(readFileSync(new URL('../public/assets/manifest.json',import.meta.url))).assets[0];
+const length=asset.readUInt32LE(12),doc=JSON.parse(asset.subarray(20,20+length).toString());
+test('GLB header, binary chunk and manifest budget are valid',()=>{assert.equal(asset.readUInt32LE(0),0x46546c67);assert.equal(asset.readUInt32LE(4),2);assert.equal(asset.readUInt32LE(8),asset.length);assert.equal(asset.readUInt32LE(16),0x4e4f534a);assert.equal(asset.readUInt32LE(24+length),0x004e4942);assert.equal(asset.length,manifest.byteLength);assert.ok(asset.length<=manifest.budgetBytes);assert.ok(doc.bufferViews.every(v=>v.byteOffset+v.byteLength<=doc.buffers[0].byteLength));});
+test('checked-in ship is exactly reproducible',()=>assert.deepEqual(asset,Buffer.from(generateShip())));
+test('both LODs contain real geometry, low detail has fewer triangles, all materials are PBR',()=>{const count=name=>doc.nodes.find(n=>n.name===name).children.reduce((sum,id)=>sum+doc.meshes[doc.nodes[id].mesh].primitives.reduce((s,p)=>s+doc.accessors[p.attributes.POSITION].count/3,0),0);assert.ok(count('LOD0')>count('LOD1'));assert.ok(count('LOD1')>100);assert.ok(doc.materials.every(m=>m.pbrMetallicRoughness));assert.ok(doc.nodes.some(n=>n.name==='gear'))});
