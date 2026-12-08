@@ -6,8 +6,8 @@ Issue #2; PR #1. Software-renderer CI is a smoke test, not physical device perfo
 | Checkpoint validation/migration | node tests/save.test.js via npm test | 16/16 unit tests passed in run 48069691273 |
 | Forced WebGL2 boot and first frame | Playwright boot.spec.js | PASS — forced WebGL2, run 48069873032 |
 | Scan, pause, resume, reload | Playwright boot.spec.js | PASS — run 48069873032 |
-| Full 6-step mission | Actual keyboard controls and EVA assist; 3 desktop runs + 1 real touch run required | E2E added; pending CI |
-| Five sectors, land/EVA/board/relaunch | Actual controls, post-mission | One new sector in E2E; all five physical tests pending |
+| Full 6-step mission | Actual keyboard controls and EVA assist; 3 desktop runs + 1 real touch run required | PASS — full player-driven expedition in run 48071033714 (software-rendered Chromium); physical repeat runs pending |
+| Five sectors, land/EVA/board/relaunch | Actual controls, post-mission | PASS — Obsidian Basin E2E in run 48071033714; remaining sectors/physical tests pending |
 | WebGPU and gamepad | Physical devices | Not run |
 | 20-minute stability and frame traces | docs/PERFORMANCE.md | Not run |
 | Preview and actual captures | Exact SHA, desktop/mobile | Not run |
@@ -16,3 +16,6 @@ No production promotion until all gates pass. Record date, SHA, device, browser,
 Evidence: https://github.com/ajmi198599-code/infinity-game/actions/runs/48069691273 — 16/16 unit tests, successful Vite build; browser install failed on Ubuntu 26.04. No browser test executed in that run.
 
 Run 48069873032: 16/16 unit tests and 2/2 browser smoke tests passed. https://github.com/ajmi198599-code/infinity-game/actions/runs/48069873032
+
+Run 48071033714: 19/19 unit tests, 3/3 browser tests including full expedition and Obsidian Basin. https://github.com/ajmi198599-code/infinity-game/actions/runs/48071033714
+Cinematic pass: collision regression, responsive HUD geometry and full expedition rerun pending CI. Real-device visual review remains mandatory.
