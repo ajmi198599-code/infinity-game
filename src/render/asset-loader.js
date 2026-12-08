@@ -20,3 +20,15 @@ export function updateAssetLOD(ship,tier){
  const lod=ship.userData.assetLOD;if(!lod)return;
  lod.high.visible=tier!=='low';lod.low.visible=tier==='low';
 }
+
+export async function attachSuitAsset(person){
+ try{
+  const gltf=await loader.loadAsync(import.meta.env.BASE_URL+'assets/characters/eva-suit.glb');
+  const names=['Helmet','Shoulder_L','Shoulder_R','Elbow_L','Elbow_R','Wrist_L','Wrist_R','Hip_L','Hip_R','Knee_L','Knee_R','Ankle_L','Ankle_R','SuitBody'];
+  const joints=Object.fromEntries(names.map(name=>[name,gltf.scene.getObjectByName(name)]));
+  if(Object.values(joints).some(j=>!j))throw Error('Missing EVA joint');
+  gltf.scene.name='EVAAsset';gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  const fallback=person.children.slice();person.add(gltf.scene);for(const child of fallback)child.visible=false;
+  person.userData.evaRig={joints,root:gltf.scene};return true;
+ }catch(error){console.warn('EVA asset unavailable; procedural suit retained.',error);return false}
+}

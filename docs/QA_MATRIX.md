@@ -23,3 +23,6 @@ Cinematic pass: collision regression, responsive HUD geometry and full expeditio
 Run 48074748949 (69e03fd): 22/22 unit tests, 4/5 browser tests; both touch-layout tests passed. Expedition failed at EVA navigation (125 m remaining). Added obstacle-aware route planner, no relaxation of collision boundaries. New full regression pending.
 
 Asset pipeline pass: original deterministic binary GLB spacecraft with two LOD meshes and PBR materials, runtime loader with procedural fallback, asset validation and browser loading tests. Earlier navigation regression remains pending final CI. No physical GPU or artist acceptance yet.
+
+Run 48144093000: 27/27 unit tests and 5/5 browser tests passed, including obstacle-aware full expedition and both mobile layouts. https://github.com/ajmi198599-code/infinity-game/actions/runs/48144093000
+EVA asset: binary hierarchical joint suit, movement driven by real distance, new asset/animation unit tests and browser load/fallback checks; regression for new SHA pending.

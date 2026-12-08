@@ -18,6 +18,21 @@
       ],
       "byteLength": 189652,
       "budgetBytes": 250000
+    },
+    {
+      "id": "eva-suit",
+      "type": "character",
+      "path": "/assets/characters/eva-suit.glb",
+      "format": "glTF 2.0 binary",
+      "author": "INFINITY original procedural generator",
+      "source": "scripts/generate-astronaut.mjs",
+      "license": "Original project asset; no third-party material",
+      "units": "metres",
+      "forward": "-Z",
+      "up": "+Y",
+      "rigType": "hierarchical rigid joints",
+      "byteLength": 292676,
+      "budgetBytes": 650000
     }
   ]
 }

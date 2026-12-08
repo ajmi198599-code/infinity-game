@@ -12,6 +12,7 @@ test('complete expedition and explore a new sector through player controls',asyn
   await page.setViewportSize({width:900,height:600});
   await page.goto('/?renderer=webgl');
   await expect(page.locator('#start')).toBeEnabled();
+  await expect(page.locator('#suitstate')).toHaveText('EVA / GLB RIG');
   await page.locator('#start').click();
   await page.locator('#pausebtn').click();
   await page.locator('#quality').selectOption('low');
