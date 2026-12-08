@@ -25,7 +25,7 @@ export function detailShip(g){
   const ring=part(g,new T.TorusGeometry(.54,.065,8,36),charcoal,s*2.3,-.05,3.40);ring.castShadow=true;
   const inner=part(g,new T.TorusGeometry(.39,.035,8,32),nav,s*2.3,-.05,3.47);
   const emitter=new T.MeshBasicMaterial({color:0x70d9ff,transparent:true,opacity:.12,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
-  const plume=part(g,new T.ConeGeometry(.48,2.0,24,1,true),emitter,s*2.3,-.05,4.45);plume.rotation.x=-Math.PI/2;plume.material.side=T.DoubleSide;plume.visible=false;lights.push(plume);
+  const plume=part(g,new T.ConeGeometry(.48,2.0,24,1,true),emitter,s*2.3,-.05,4.45);plume.rotation.x=Math.PI/2;plume.material.side=T.DoubleSide;plume.visible=false;lights.push(plume);
   part(g,new T.BoxGeometry(.14,.08,.8),copper,s*3.2,.15,1.25);
   part(g,new T.BoxGeometry(.18,.12,.28),nav,s*3.6,.12,2.0);
  }
@@ -44,4 +44,12 @@ export function addStationDetails(g){
  for(const s of [-1,1])for(let i=0;i<7;i++){windows.push({p:[s*21-2.1+i*.7,3.48,1.46]});lines.push({p:[s*21-2.1+i*.7,3.95,4.5],r:[0,Math.PI/2,0]})}
  batch(g,new T.BoxGeometry(.65,.035,.14),armor,lines);batch(g,new T.BoxGeometry(.13,.14,.13),nav,studs);batch(g,new T.BoxGeometry(.48,.16,.12),charcoal,windows);
  for(const s of [-1,1]){part(g,new T.BoxGeometry(4.2,.12,2.4),charcoal,s*21,4.06,5);part(g,new T.BoxGeometry(3.8,.07,1.9),armor,s*21,4.15,5);for(let i=0;i<3;i++)part(g,new T.BoxGeometry(1.1,.04,1.65),copper,s*21-1.25+i*1.25,4.21,5)}
+}
+
+export function makeSolarHalo(){
+ const n=128,pixels=new Uint8Array(n*n*4);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const r=Math.hypot((x+.5)/n*2-1,(y+.5)/n*2-1),fade=Math.max(0,1-r),glow=(Math.exp(-r*r*22)*.58+fade**3*.23)*Math.min(1,fade*4),i=(y*n+x)*4;pixels[i]=255;pixels[i+1]=Math.round(192+48*fade);pixels[i+2]=Math.round(142+83*fade);pixels[i+3]=Math.round(255*glow)}
+ const tex=new T.DataTexture(pixels,n,n,T.RGBAFormat);tex.colorSpace=T.SRGBColorSpace;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearFilter;tex.needsUpdate=true;
+ const mat=new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.52,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false,side:T.DoubleSide});
+ return new T.Mesh(new T.PlaneGeometry(42000,42000),mat);
 }
