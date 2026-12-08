@@ -19,3 +19,5 @@ Run 48069873032: 16/16 unit tests and 2/2 browser smoke tests passed. https://gi
 
 Run 48071033714: 19/19 unit tests, 3/3 browser tests including full expedition and Obsidian Basin. https://github.com/ajmi198599-code/infinity-game/actions/runs/48071033714
 Cinematic pass: collision regression, responsive HUD geometry and full expedition rerun pending CI. Real-device visual review remains mandatory.
+
+Run 48074748949 (69e03fd): 22/22 unit tests, 4/5 browser tests; both touch-layout tests passed. Expedition failed at EVA navigation (125 m remaining). Added obstacle-aware route planner, no relaxation of collision boundaries. New full regression pending.

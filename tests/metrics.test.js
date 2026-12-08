@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {FrameMetrics} from '../src/render/metrics.js';
+test('reports real frame percentiles and discards invalid samples',()=>{const m=new FrameMetrics(4);assert.equal(m.summary().medianMs,null);for(const v of [10,20,30,100,NaN,-2])m.add(v);assert.deepEqual(m.summary(),{samples:4,totalFrames:4,activeSeconds:.16,medianMs:20,p95Ms:100,maxMs:100,sampleWindowSeconds:.16})});
+test('rolling capacity and total counters are independent',()=>{const m=new FrameMetrics(2);m.add(10);m.add(30);m.add(50);assert.equal(m.summary().medianMs,30);assert.equal(m.summary().totalFrames,3);m.reset();assert.equal(m.summary().samples,0)});

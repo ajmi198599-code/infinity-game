@@ -16,6 +16,7 @@ test('complete expedition and explore a new sector through player controls',asyn
   await page.locator('#pausebtn').click();
   await page.locator('#quality').selectOption('low');
   await page.locator('#resume').click();
+  await test.step('Cockpit view and telemetry',async()=>{await page.keyboard.press('c');await expect(page.locator('#camera')).toHaveText('CHASE C');await capture(page,info,'00-cockpit');await page.keyboard.press('c');await expect(page.locator('#camera')).toHaveText('COCKPIT C')});
   await test.step('Scan and land',async()=>{
     await page.keyboard.press('f');await count(page,1);
     await page.keyboard.press('f');await count(page,2);

@@ -37,3 +37,5 @@ button:focus-visible,select:focus-visible{outline:2px solid #b3e7ff;outline-offs
  .telemetry .value{font-size:13px}#touch{bottom:calc(64px + env(safe-area-inset-bottom))}.stick{width:66px;height:66px}
  .bottom{width:min(480px,65vw)}.buttons button{min-height:36px}#notice{top:33%}#menu{align-items:flex-start}
 }
+
+.metric-note{font-size:10px!important;color:#9ab7c8!important}#exportperf{width:100%;text-align:left;margin-top:8px}
