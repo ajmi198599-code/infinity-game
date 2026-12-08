@@ -2,15 +2,17 @@
 Issue #2; PR #1. Software-renderer CI is a smoke test, not physical device performance evidence.
 | Gate | Method | Status |
 | --- | --- | --- |
-| Dependency lock and build | npm ci, npm run build | Lock committed; npm ci rerun pending |
+| Dependency lock and build | npm ci, npm run build | PASS — run 48069873032 |
 | Checkpoint validation/migration | node tests/save.test.js via npm test | 16/16 unit tests passed in run 48069691273 |
-| Forced WebGL2 boot and first frame | Playwright boot.spec.js | Blocked on ubuntu-latest browser install; pinned Ubuntu 24.04 rerun pending |
-| Scan, pause, resume, reload | Playwright boot.spec.js | Pending CI |
-| Full 6-step mission | Actual controls, 3 desktop runs + 1 real touch run | Not run |
-| Five sectors, land/EVA/board/relaunch | Actual controls, post-mission | Not run |
+| Forced WebGL2 boot and first frame | Playwright boot.spec.js | PASS — forced WebGL2, run 48069873032 |
+| Scan, pause, resume, reload | Playwright boot.spec.js | PASS — run 48069873032 |
+| Full 6-step mission | Actual keyboard controls and EVA assist; 3 desktop runs + 1 real touch run required | E2E added; pending CI |
+| Five sectors, land/EVA/board/relaunch | Actual controls, post-mission | One new sector in E2E; all five physical tests pending |
 | WebGPU and gamepad | Physical devices | Not run |
 | 20-minute stability and frame traces | docs/PERFORMANCE.md | Not run |
 | Preview and actual captures | Exact SHA, desktop/mobile | Not run |
 No production promotion until all gates pass. Record date, SHA, device, browser, renderer and evidence for each run.
 
 Evidence: https://github.com/ajmi198599-code/infinity-game/actions/runs/48069691273 — 16/16 unit tests, successful Vite build; browser install failed on Ubuntu 26.04. No browser test executed in that run.
+
+Run 48069873032: 16/16 unit tests and 2/2 browser smoke tests passed. https://github.com/ajmi198599-code/infinity-game/actions/runs/48069873032
