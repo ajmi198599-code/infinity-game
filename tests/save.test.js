@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateCheckpoint} from '../src/checkpoint.js';
+import {point,R} from '../src/world.js';
+const valid=()=>({v:2,stage:0,mode:'flight',pos:point(0,0,1,4200),avatar:point(0,0,1),q:[0,0,0,2],aq:[0,0,0,1],hull:100,energy:100});
+test('valid checkpoint normalizes orientation',()=>assert.deepEqual(validateCheckpoint(valid()).q,[0,0,0,1]));
+test('rejects invalid version, stage, mode and coordinates',()=>{for(const patch of [{v:99},{stage:8},{stage:3},{pos:[0,0,0]},{pos:[NaN,0,1]},{pos:[1e308,1e308,1e308]}])assert.equal(validateCheckpoint({...valid(),...patch}),null);assert.equal(validateCheckpoint(null),null)});
+test('repairs nonessential corrupt fields',()=>{const s=validateCheckpoint({...valid(),q:[0,0,0,0],energy:-30,hull:NaN,avatar:['bad']});assert.deepEqual(s.q,[0,0,0,1]);assert.equal(s.energy,0);assert.equal(s.hull,100);assert.deepEqual(s.avatar,point(0,0,1))});
+test('migrates legacy radius without changing altitude',()=>{const p=point(0,0,1,4200);const legacy={...valid(),v:1,pos:[0,0,p[2]-12000],avatar:[0,0,point(0,0,1)[2]-12000]};const s=validateCheckpoint(legacy);assert.equal(s.v,2);assert.ok(Math.abs(s.pos[2]-p[2])<1e-7);assert.equal(R,24000)});
+test('rejects corrupted ground avatar and impossible mission states',()=>{assert.equal(validateCheckpoint({...valid(),stage:3,mode:'ground',avatar:[0,0,0]}),null);assert.equal(validateCheckpoint({...valid(),stage:2,mode:'flight'}),null)});
+test('deduplicates defeated enemies and derives earned credits',()=>{const s=validateCheckpoint({...valid(),combat:{kills:999,credits:99999,defeated:['orbital:0','orbital:0','core:1','unknown:2']}});assert.deepEqual(s.combat,{kills:2,credits:180,defeated:['orbital:0','core:1']})});

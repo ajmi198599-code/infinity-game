@@ -1,0 +1,4 @@
+# Cockpit, navigation and telemetry
+Regression 69e03fd: EVA assist walked straight into the station collision bounds. The route planner now computes a local tangent-plane visibility graph around expanded obstacle circles; waypoints are projected to terrain. Collision remains enabled. Movement uses real physics, manual controls override the route, and gait reflects actual distance rather than attempted movement.
+C switches between exterior chase camera and a procedural first-person cockpit with 3D canopy structure, consoles and live altitude, speed, hull and power display. No external models or textures were used. This is a functional art pass, not a claim of AAA quality.
+Performance report export is available from pause settings. Final physical GPU validation, professional asset work and all-sector acceptance remain outstanding.
